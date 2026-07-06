@@ -277,7 +277,7 @@ export default function StagePage() {
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1 text-gray-500">
                 <Bluetooth size={14} />
-                <span className="text-xs">pedał: ⎵/↓</span>
+                <span className="text-xs">pedał: SPACJA/↓</span>
               </div>
               <button
                 onClick={() => document.documentElement.requestFullscreen?.()}
