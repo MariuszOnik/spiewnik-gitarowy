@@ -14,31 +14,16 @@ function parseChordSegments(chordLine: string, lyricLine: string): Segment[] {
   const re = /\S+/g
   let m: RegExpExecArray | null
   while ((m = re.exec(chordLine)) !== null) {
-    positions.push({ chord: m[0], pos: m.index })
+    // Kolumna akordu jest brana dokladnie taka jak w zrodle - bez przyklejania
+    // do poczatku slowa, zeby akord miedzy slowami tez trafil we wlasciwe miejsce
+    positions.push({ chord: m[0], pos: Math.min(m.index, lyricLine.length) })
   }
   if (positions.length === 0) return [{ text: lyricLine }]
 
-  const wordStarts: number[] = []
-  for (let j = 0; j < lyricLine.length; j++) {
-    if (lyricLine[j] !== ' ' && (j === 0 || lyricLine[j - 1] === ' ')) {
-      wordStarts.push(j)
-    }
-  }
-
-  function snapToWord(pos: number): number {
-    let best = 0
-    for (const ws of wordStarts) {
-      if (ws <= pos) best = ws
-      else break
-    }
-    return best
-  }
-
   const grouped = new Map<number, string[]>()
   for (const { chord, pos } of positions) {
-    const snappedPos = wordStarts.length > 0 ? snapToWord(pos) : pos
-    if (!grouped.has(snappedPos)) grouped.set(snappedPos, [])
-    grouped.get(snappedPos)!.push(chord)
+    if (!grouped.has(pos)) grouped.set(pos, [])
+    grouped.get(pos)!.push(chord)
   }
   const snapped: Array<{ chord: string; pos: number }> = Array.from(grouped.entries())
     .sort((a, b) => a[0] - b[0])
