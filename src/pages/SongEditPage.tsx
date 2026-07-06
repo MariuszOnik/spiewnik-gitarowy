@@ -203,7 +203,7 @@ export default function SongEditPage() {
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
 
       <header className="sticky top-0 z-20 bg-white dark:bg-gray-950 border-b border-gray-100 dark:border-gray-800 px-3 py-2">
-        <div className="flex items-center gap-2 max-w-4xl mx-auto">
+        <div className={`flex items-center gap-2 mx-auto ${showPreview ? 'max-w-7xl' : 'max-w-4xl'}`}>
           <button onClick={() => navigate(isNew ? '/' : `/song/${id}`)} className="p-2 -ml-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
             <ArrowLeft size={20} />
           </button>
@@ -254,7 +254,7 @@ export default function SongEditPage() {
         </div>
       </header>
 
-      <div className="flex-1 max-w-4xl mx-auto w-full flex flex-col">
+      <div className={`flex-1 mx-auto w-full flex flex-col ${showPreview ? 'max-w-7xl' : 'max-w-4xl'}`}>
 
         {showMeta && (
           <div className="border-b border-gray-100 dark:border-gray-800 px-4 py-4">
