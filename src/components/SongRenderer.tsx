@@ -7,9 +7,9 @@ interface Props {
   chordOffset?: number  // kept for API compat
 }
 
-type Segment = { chord?: string; text: string }
+export type Segment = { chord?: string; text: string }
 
-function parseChordSegments(chordLine: string, lyricLine: string): Segment[] {
+export function parseChordSegments(chordLine: string, lyricLine: string): Segment[] {
   const positions: Array<{ chord: string; pos: number }> = []
   const re = /\S+/g
   let m: RegExpExecArray | null

@@ -4,6 +4,38 @@ import { X, Play, Pause, Bluetooth, Maximize2 } from 'lucide-react'
 import { useSongsStore } from '@/store/songsStore'
 import { useAutoScroll } from '@/hooks/useAutoScroll'
 import { isChordLine, parseLine } from '@/utils/chords'
+import { parseChordSegments, type Segment } from '@/components/SongRenderer'
+
+// Akord+tekst z zachowaniem dokladnej pozycji akordu nad wersem (jak w SongRenderer),
+// ale z wieksza czcionka tekstu niz akordu - dlatego pozycja "ch" jest liczona
+// wzgledem czcionki tekstu (lyricFontSize), a akord tylko wizualnie renderowany mniejszy
+function StageChordLyricLine({ segments, fontSize }: { segments: Segment[]; fontSize: number }) {
+  const lyricFontSize = fontSize * 1.15
+  const lyricText = segments.map(s => s.text).join('')
+
+  let charCount = 0
+  const chords: Array<{ chord: string; pos: number }> = []
+  for (const seg of segments) {
+    if (seg.chord) chords.push({ chord: seg.chord, pos: charCount })
+    charCount += seg.text.length
+  }
+
+  return (
+    <div className="relative mb-2" style={{ paddingTop: `${fontSize * 1.3}px` }}>
+      {chords.map((c, ci) => (
+        <span key={ci} className="absolute whitespace-nowrap leading-none"
+              style={{ top: 0, left: `${c.pos}ch`, fontSize: lyricFontSize }}>
+          <span className="font-mono font-black text-yellow-400" style={{ fontSize }}>
+            {c.chord}
+          </span>
+        </span>
+      ))}
+      <span className="text-white font-semibold whitespace-pre-wrap leading-tight" style={{ fontSize: lyricFontSize }}>
+        {lyricText}
+      </span>
+    </div>
+  )
+}
 
 // Renderer zoptymalizowany pod tryb sceniczny - ogromne litery
 function StageRenderer({ content, fontSize }: { content: string; fontSize: number }) {
@@ -34,24 +66,23 @@ function StageRenderer({ content, fontSize }: { content: string; fontSize: numbe
 
     // Linia akordów nad tekstem
     if (isChordLine(trimmed)) {
-      const chords = trimmed.split(/\s+/).filter(Boolean)
       const nextLine = lines[i + 1]
       const hasLyric = nextLine !== undefined && nextLine.trim() && !isChordLine(nextLine.trim())
 
+      if (hasLyric) {
+        const segments = parseChordSegments(line, nextLine)
+        elements.push(<StageChordLyricLine key={i} segments={segments} fontSize={fontSize} />)
+        i += 2; continue
+      }
+
+      const chords = trimmed.split(/\s+/).filter(Boolean)
       elements.push(
-        <div key={i} className="mb-2">
-          <div className="flex flex-wrap gap-x-6 font-mono font-black text-yellow-400 leading-none mb-1"
-               style={{ fontSize }}>
-            {chords.map((c, ci) => <span key={ci}>{c}</span>)}
-          </div>
-          {hasLyric && (
-            <p className="text-white font-semibold leading-tight" style={{ fontSize: fontSize * 1.15 }}>
-              {nextLine}
-            </p>
-          )}
+        <div key={i} className="flex flex-wrap gap-x-6 font-mono font-black text-yellow-400 leading-none mb-2"
+             style={{ fontSize }}>
+          {chords.map((c, ci) => <span key={ci}>{c}</span>)}
         </div>
       )
-      i += hasLyric ? 2 : 1; continue
+      i++; continue
     }
 
     // Inline [Chord]tekst
