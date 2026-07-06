@@ -34,15 +34,15 @@ function parseChordSegments(chordLine: string, lyricLine: string): Segment[] {
     return best
   }
 
-  const seen = new Set<number>()
-  const snapped: Array<{ chord: string; pos: number }> = []
+  const grouped = new Map<number, string[]>()
   for (const { chord, pos } of positions) {
     const snappedPos = wordStarts.length > 0 ? snapToWord(pos) : pos
-    if (!seen.has(snappedPos)) {
-      snapped.push({ chord, pos: snappedPos })
-      seen.add(snappedPos)
-    }
+    if (!grouped.has(snappedPos)) grouped.set(snappedPos, [])
+    grouped.get(snappedPos)!.push(chord)
   }
+  const snapped: Array<{ chord: string; pos: number }> = Array.from(grouped.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([pos, chords]) => ({ pos, chord: chords.join(' ') }))
 
   const segments: Segment[] = []
   if (snapped[0].pos > 0) {
@@ -132,14 +132,16 @@ export default function SongRenderer({ content, fontSize }: Props) {
     }
 
     if (isChordLine(origTrimmed)) {
-      const chordLines: string[] = [trimmed]
+      // Zachowujemy oryginalne wciecie (bez trim na poczatku) - pozycje akordow
+      // sa liczone wzgledem tej linii i musza sie zgadzac z kolumnami linii tekstu
+      const chordLines: string[] = [line]
       let j = i + 1
       while (
         j < lines.length &&
         lines[j].trim() &&
         isChordLine((originalLines[j] ?? lines[j]).trim())
       ) {
-        chordLines.push(lines[j].trim())
+        chordLines.push(lines[j])
         j++
       }
 
