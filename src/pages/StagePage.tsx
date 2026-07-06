@@ -114,7 +114,7 @@ function StageRenderer({ content, fontSize }: { content: string; fontSize: numbe
     i++
   }
 
-  return <div className="font-mono px-4 py-4">{elements}</div>
+  return <div className="font-mono px-4 py-4 max-w-3xl mx-auto">{elements}</div>
 }
 
 export default function StagePage() {
