@@ -275,10 +275,6 @@ export default function StagePage() {
               <p className="text-gray-400 text-xs">{song.artist}</p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 text-gray-500">
-                <Bluetooth size={14} />
-                <span className="text-xs">pedał: SPACJA/↓</span>
-              </div>
               <button
                 onClick={() => document.documentElement.requestFullscreen?.()}
                 className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700"
