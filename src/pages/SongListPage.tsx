@@ -145,6 +145,9 @@ export default function SongListPage() {
           <p className="text-xs text-gray-300 dark:text-gray-600">
             Created by Mariusz Onik & Claude AI
           </p>
+          <p className="text-[10px] text-gray-300 dark:text-gray-700 mt-1">
+            build {new Date(__BUILD_TIME__).toLocaleString('pl-PL')} · {__BUILD_COMMIT__}
+          </p>
         </footer>
       </div>
     </div>
