@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Music2, ListMusic, Key, User, Tag, Hash, Type, Play, GitBranch } from 'lucide-react'
+import { ArrowLeft, Music2, ListMusic, Key, User, Tag, Hash, Type, Play, GitBranch, Printer, Upload } from 'lucide-react'
 
 function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
@@ -49,6 +49,23 @@ export default function HelpPage() {
           <p>Kliknij przycisk <strong>Dodaj</strong> (widoczny po zalogowaniu) na głównej liście.</p>
           <p>Wypełnij pola: <strong>Tytuł</strong>, <strong>Wykonawca</strong> (obowiązkowe). Reszta jest opcjonalna.</p>
           <p>Jeśli piosenka o takim tytule i wykonawcy już istnieje, Twoja wersja pojawi się jako <strong>kolejna wersja</strong> — możesz przełączać się między nimi strzałkami <Code>‹ ›</Code> w widoku piosenki.</p>
+        </Section>
+
+        <Section icon={<Upload size={20} />} title="Import piosenek z plików">
+          <p>Na liście piosenek kliknij <strong>Import</strong> (po zalogowaniu) i wybierz jeden lub wiele plików <Code>.txt</Code>.</p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Tytuł</strong> to nazwa pliku (bez <Code>.txt</Code>)</li>
+            <li><strong>Treść</strong> w tym samym formacie co w edytorze (akordy nad tekstem, sekcje w <Code>[nawiasach]</Code>)</li>
+            <li>Pierwsza linia <Code>Capo: 3</Code> ustawia kapodaster</li>
+            <li>Wykonawcę, tagi, gatunek i język ustawiasz raz dla wszystkich plików</li>
+            <li>Pliki zaczynające się od <Code>_</Code> są pomijane, a piosenki, które już masz, nie zostaną dodane drugi raz</li>
+          </ul>
+        </Section>
+
+        <Section icon={<Printer size={20} />} title="Drukowanie i PDF">
+          <p>Ikona drukarki jest w widoku piosenki, w setliście i nad listą piosenek (drukuje to, co aktualnie widać po wyszukaniu).</p>
+          <p>Możesz wybrać wielkość czcionki, ukryć akordy, dodać spis treści, zaczynać każdą piosenkę od nowej strony albo wydrukować <strong>tylko listę tytułów</strong>.</p>
+          <p>Żeby zapisać PDF, kliknij <Code>Drukuj / Zapisz PDF</Code> i w oknie drukowania wybierz <strong>Zapisz jako PDF</strong>.</p>
         </Section>
 
         <Section icon={<Type size={20} />} title="Format zapisu piosenki (akordy)">

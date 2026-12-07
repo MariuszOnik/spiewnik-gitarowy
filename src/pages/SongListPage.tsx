@@ -1,4 +1,4 @@
-import { Plus, Music2, Moon, Sun, Guitar, ListMusic, LogIn, HelpCircle } from 'lucide-react'
+import { Plus, Music2, Moon, Sun, Guitar, ListMusic, LogIn, HelpCircle, Printer, Upload } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useMemo } from 'react'
 import { useSongsStore } from '@/store/songsStore'
@@ -125,15 +125,40 @@ export default function SongListPage() {
               <Music2 size={48} className="text-gray-200 dark:text-gray-700" />
               <p className="text-lg font-medium">Brak piosenek</p>
               {user
-                ? <p className="text-sm">Dodaj pierwszą piosenkę klikając Dodaj</p>
+                ? <p className="text-sm">Dodaj pierwszą piosenkę klikając Dodaj albo <button onClick={() => navigate('/import')} className="text-amber-500 underline">zaimportuj pliki</button></p>
                 : <p className="text-sm">Zaloguj się, żeby dodać piosenki</p>
               }
             </div>
           ) : (
             <div className="flex flex-col gap-2">
-              <p className="text-xs text-gray-400 px-1 mb-1">
-                {grouped.length} {grouped.length === 1 ? 'piosenka' : 'piosenek'}
-              </p>
+              <div className="flex items-center gap-3 px-1 mb-1">
+                <p className="text-xs text-gray-400 flex-1">
+                  {grouped.length} {grouped.length === 1 ? 'piosenka' : 'piosenek'}
+                </p>
+                <button
+                  onClick={() => navigate('/print', {
+                    state: {
+                      ids: grouped.map(g => g.primary)
+                        .sort((a, b) => a.title.localeCompare(b.title, 'pl'))
+                        .map(s => s.id),
+                      title: 'Śpiewnik',
+                    },
+                  })}
+                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-amber-500"
+                  title="Drukuj widoczne piosenki lub ich listę (PDF)"
+                >
+                  <Printer size={14} /> Drukuj
+                </button>
+                {user && (
+                  <button
+                    onClick={() => navigate('/import')}
+                    className="flex items-center gap-1 text-xs text-gray-400 hover:text-amber-500"
+                    title="Importuj piosenki z plików .txt"
+                  >
+                    <Upload size={14} /> Import
+                  </button>
+                )}
+              </div>
               {grouped.map(({ primary, count }) => (
                 <SongCard key={primary.id} song={primary} versionCount={count} />
               ))}

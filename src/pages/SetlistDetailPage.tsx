@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Plus, X, Play, ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
+import { ArrowLeft, Plus, X, Play, ChevronLeft, ChevronRight, Pencil, Printer } from 'lucide-react'
 import { useSetlistStore } from '@/store/setlistStore'
 import { useSongsStore } from '@/store/songsStore'
 import { useAuthStore } from '@/store/authStore'
@@ -112,6 +112,15 @@ export default function SetlistDetailPage() {
           <p className="text-xs text-gray-400">{setlistSongs.length} piosenek</p>
         </div>
         <div className="flex gap-2">
+          {setlistSongs.length > 0 && (
+            <button
+              onClick={() => navigate(`/print?setlist=${setlist.id}`)}
+              className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
+              title="Drukuj / PDF"
+            >
+              <Printer size={18} className="text-gray-500" />
+            </button>
+          )}
           {setlistSongs.length > 0 && (
             <button
               onClick={() => setPlayIdx(0)}

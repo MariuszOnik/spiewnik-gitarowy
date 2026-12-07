@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
-import { ArrowLeft, Edit3, Maximize2, Zap, Heart, Type, Play, Pause, SlidersHorizontal, ChevronLeft, ChevronRight, PlusCircle, Music2 } from 'lucide-react'
+import { ArrowLeft, Edit3, Maximize2, Zap, Heart, Type, Play, Pause, SlidersHorizontal, ChevronLeft, ChevronRight, PlusCircle, Music2, Printer } from 'lucide-react'
 import { useSongsStore } from '@/store/songsStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { useAuthStore } from '@/store/authStore'
@@ -141,6 +141,9 @@ export default function SongViewPage() {
             )}
             <button onClick={() => navigate(`/song/${song.id}/stage`)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0" title="Tryb sceniczny">
               <Zap size={20} className="text-amber-500" />
+            </button>
+            <button onClick={() => navigate(`/print?song=${song.id}`)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0" title="Drukuj / PDF">
+              <Printer size={20} className="text-gray-500" />
             </button>
             <button
               onClick={() => setChordNotation(chordNotation === 'european' ? 'english' : 'european')}

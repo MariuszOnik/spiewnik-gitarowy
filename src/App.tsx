@@ -12,6 +12,8 @@ import SetlistDetailPage from '@/pages/SetlistDetailPage'
 import AuthPage from '@/pages/AuthPage'
 import ProfilePage from '@/pages/ProfilePage'
 import HelpPage from '@/pages/HelpPage'
+import PrintPage from '@/pages/PrintPage'
+import ImportPage from '@/pages/ImportPage'
 
 export default function App() {
   const { theme } = useSettingsStore()
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/help" element={<HelpPage />} />
+        <Route path="/print" element={<PrintPage />} />
+        <Route path="/import" element={<ImportPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

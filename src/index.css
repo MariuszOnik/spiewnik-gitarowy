@@ -41,3 +41,32 @@
     scrollbar-width: none;
   }
 }
+
+/* Druk / zapis do PDF (strona /print) */
+@page {
+  margin: 15mm 15mm 15mm 18mm;
+}
+
+@media print {
+  html, body, #root {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  .print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* wiersz akordy+tekst nie dzieli sie miedzy strony */
+  .print-song .relative {
+    break-inside: avoid;
+  }
+}

@@ -5,6 +5,9 @@ interface Props {
   content: string
   fontSize: number
   chordOffset?: number  // kept for API compat
+  // Nadpisania kolorow (np. do druku: czarny tekst na bialym tle)
+  chordColorOverride?: string
+  lyricsColorOverride?: string
 }
 
 export type Segment = { chord?: string; text: string }
@@ -83,10 +86,12 @@ function ChordLyricLine({
   )
 }
 
-export default function SongRenderer({ content, fontSize }: Props) {
+export default function SongRenderer({ content, fontSize, chordColorOverride, lyricsColorOverride }: Props) {
   const chordNotation = useSettingsStore(s => s.chordNotation)
-  const chordColor = useSettingsStore(s => s.chordColor)
-  const lyricsColor = useSettingsStore(s => s.lyricsColor)
+  const settingsChordColor = useSettingsStore(s => s.chordColor)
+  const settingsLyricsColor = useSettingsStore(s => s.lyricsColor)
+  const chordColor = chordColorOverride ?? settingsChordColor
+  const lyricsColor = lyricsColorOverride ?? settingsLyricsColor
 
   const displayContent = chordNotation === 'european' ? contentToEuropean(content) : content
   const originalLines = content.split('\n')
